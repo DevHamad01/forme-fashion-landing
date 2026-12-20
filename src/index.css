@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #f9f6f3;
+  --color-ink: #0e0e0e;
+  --color-ghost: #ede8e3;
+  --color-chip: #eee9e4;
+  --color-chip-deep: #e6e0da;
+  --color-muted: #8c8c8c;
+  --color-line: #2a2a2a;
+  --color-ink-ghost: #262626;
+  --color-studio: #e4e6e8;
+  --color-tan: #c9a97c;
+
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-head: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * The design is drawn at 1440px. On desktop the root font-size follows the
+ * viewport (1rem = 16px at 1440), so every rem-based Tailwind value scales
+ * with the screen and the layout stays proportional from 1024px to 4K.
+ */
+:root {
+  /* Anton caps are 0.86em tall: these sizes give the cap heights in the design */
+  --designed-size: 27.7rem; /* 381px caps */
+  --pov-size: 18.3rem; /* 252px caps */
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 1024px) {
+  html {
+    font-size: calc(100vw / 90);
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-cream);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  /* Condensed bold grotesk used by every headline in the design */
+  .font-head {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-stretch: 84%;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  /* Small copy never drops below a readable size, even on 1024px screens */
+  .t-micro {
+    font-size: max(0.5625rem, 9px);
+    line-height: 1.45;
+  }
+  .t-xs {
+    font-size: max(0.6875rem, 10px);
+    line-height: 1.45;
+  }
+  .t-sm {
+    font-size: max(0.8125rem, 12px);
+    line-height: 1.4;
+  }
+
+  /* Masked line used for text reveals */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .line-mask > span {
+    display: block;
+  }
+}
