@@ -56,3 +56,17 @@ src/
   lib/               GSAP and smooth scroll setup
 public/images/       product, category and lookbook photos
 ```
+
+## Deploy
+
+`npm run build` writes a static site to `dist/`, so it runs on any static host.
+
+**Cloudflare Pages:**
+
+| Setting | Value |
+|---|---|
+| Framework preset | React (Vite) |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+It also works on Vercel and Netlify with the same build command and output folder.
